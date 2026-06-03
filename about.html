@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div id="nav"></div>
+
+    
+
+    <!-- About Section -->
+    <section class="aboutSection">
+
+      <!-- Image -->
+      <div class="image-box" data-aos="zoom-in">
+        <img src="image.png.jpeg" alt="About Image">
+      </div>
+
+      <!-- Text -->
+      <div class="text-box" data-aos="fade-right">
+        <small>ABOUT US</small>
+
+        <h1 class="heading">
+          We Provide Great <br>
+          <span>E-Learning Platform</span>
+        </h1>
+
+        <span class="highlight">
+          Creative & Professional Digital Agency!
+        </span>
+
+        <p>
+          One e-learning programs have been developed to be a vehicle
+          of delivering multimedia learning solutions for your business.
+        </p>
+
+        <p>
+          One e-learning programs have been developed to be a vehicle
+          of delivering multimedia learning solutions for your business.
+        </p>
+
+        <button class="commonBtn">Read More</button>
+      </div>
+
+    </section>
+
+
+    <!-- Mission & Vision Section -->
+    <section class="missionVision">
+
+      <!-- Mission Card -->
+      <div class="mv-card" data-aos="fade-up">
+
+        <div class="mv-icon">
+          <i class="fas fa-bullseye"></i>
+        </div>
+
+        <h2>Our Mission</h2>
+
+        <p>
+          Our mission is to provide high-quality and accessible
+          e-learning opportunities that help students improve their
+          skills, knowledge, and creativity through modern digital
+          education.
+        </p>
+
+      </div>
+
+      <!-- Vision Card -->
+      <div class="mv-card" data-aos="fade-up" data-aos-delay="200">
+
+        <div class="mv-icon">
+          <i class="fas fa-eye"></i>
+        </div>
+
+        <h2>Our Vision</h2>
+
+        <p>
+          Our vision is to become a leading online learning platform
+          that empowers learners worldwide with innovative,
+          interactive, and professional educational experiences.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    
+    <script>
+fetch("nav.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav").innerHTML = data;
+
+    //  events AFTER navbar is loaded
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+  });
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- Initialize AOS -->
+    <script>
+      AOS.init({
+        duration: 1000,
+        once: true
+      });
+    </script>
+
+    <!-- Custom JS -->
+    <script src="custom.js"></script>
+
+</body>
+</html>

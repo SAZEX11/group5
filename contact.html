@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact - Decorium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    /* ===== HERO ===== */
+    .contact-hero {
+      background: linear-gradient(rgba(61, 70, 234, 0.6), rgba(102, 108, 212, 0.6)),
+      url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .contact-hero h2 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-hero p {
+      opacity: 0.9;
+    }
+
+    /* ===== FORM LAYOUT ===== */
+    .contact-container {
+      max-width: 700px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .contact-form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .contact-form h3 {
+      margin-bottom: 20px;
+      color: #1F1F1F;
+      text-align: center;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      background: #C6A969;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .contact-form button:hover {
+      background: #a88d52;
+    }
+
+    /* ===== SMALL TEXT ===== */
+    .contact-note {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #777;
+    }
+    /* Fix navbar position */
+#nav{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Push page content below fixed navbar */
+body{
+    margin: 0;
+    padding-top: 75px;
+}
+  body{
+    margin:0;
+    padding-top:75px;
+  }
+
+  .contact-hero{
+    margin-top:20px;
+  }
+  </style>
+</head>
+
+<body>
+  <!-- NAV  -->
+<div id="nav"></div>
+
+  <!-- HERO -->
+<div class="contact-hero">
+  <h2>Let’s Start Your Learning Journey</h2>
+  <p>Share your goals — we’ll guide you to the right courses</p>
+</div>
+
+<!-- FORM ONLY -->
+<section class="contact-container">
+
+  <div class="contact-form">
+    <h3>Get in Touch</h3>
+
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="text" placeholder="Course Interest (e.g. Web Development, AI, Design)">
+    <textarea rows="6" placeholder="Tell us what you want to learn or your learning goals"></textarea>
+
+    <button type="submit">Send Message</button>
+
+    <div class="contact-note">
+      We usually respond within 24 hours to help you choose the right course.
+    </div>
+  </div>
+<script>
+fetch("nav.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav").innerHTML = data;
+
+    //  events AFTER navbar is loaded
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+  });
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+</section>
+
+
+
+
+
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<!-- fetch js codes -->
+<script src="scripts.js"></script>
+
+</body>
+</html>

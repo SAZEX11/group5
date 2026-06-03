@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footer</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* =========================
+   FOOTER BASE
+========================= */
+
+:root{
+  --primary-color:#7b5fff;
+  --secondary-color:#ff7b00;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+footer{
+  background:#513be8;
+  padding:60px 20px 30px;
+  text-align:center;
+  color:white;
+  width:100%;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+
+.newsletter{
+  max-width:800px;
+  margin:0 auto 40px;
+}
+
+.newsletter h2{
+  font-size:32px;
+  margin-bottom:10px;
+  color:white;
+}
+
+.newsletter p{
+  font-size:18px;
+  margin-bottom:30px;
+  color:var(--secondary-color);
+}
+
+.form-container{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.form-container input{
+  padding:15px 20px;
+  border-radius:40px;
+  border:none;
+  outline:none;
+  width:500px;
+  max-width:100%;
+  font-size:16px;
+}
+
+.cta-button{
+  padding:15px 30px;
+  border:none;
+  border-radius:40px;
+  background:var(--secondary-color);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+.cta-button:hover{
+  background:#ff9430;
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.15);
+  padding-top:30px;
+
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+
+  max-width:1100px;
+  margin:0 auto;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.footer-logo i{
+  color:var(--secondary-color);
+}
+
+.footer-links{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:20px 0;
+}
+
+.footer-links a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition:.3s;
+}
+
+.footer-links a:hover{
+  color:var(--secondary-color);
+}
+
+.social-icons{
+  display:flex;
+  gap:15px;
+}
+
+.social-icons a{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--primary-color);
+  text-decoration:none;
+  background:white;
+  transition:.3s;
+}
+
+.social-icons a:hover{
+  background:var(--secondary-color);
+  color:white;
+}
+
+/* =========================
+   COPYRIGHT
+========================= */
+
+.copyright{
+  margin-top:20px;
+  font-size:13px;
+  color:#d6d6d6;
+}
+
+.copyright a{
+  color:var(--secondary-color);
+  text-decoration:none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width:768px){
+
+  .newsletter h2{
+    font-size:26px;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+    gap:20px;
+  }
+
+  .form-container{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .form-container input,
+  .cta-button{
+    width:100%;
+    max-width:350px;
+  }
+
+  .social-icons{
+    justify-content:center;
+  }
+}
+
+footer {
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<footer id="footer">
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h2>Subscribe To Our Newsletter</h2>
+    <p>For Latest Update</p>
+
+    <div class="form-container">
+      <input type="email" placeholder="Email Address...">
+      <button class="cta-button">SUBSCRIBE NOW</button>
+    </div>
+  </div>
+
+  <!-- FOOTER BOTTOM -->
+  <div class="footer-bottom">
+
+    <div class="footer-logo">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <strong>E-Learning.</strong>
+    </div>
+
+    <div class="footer-links">
+      <a href="home.html">Home</a>
+      <a href="category.html">Category</a>
+      <a href="course.html">Course</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div class="copyright">
+    Copyright © <span id="year"></span>
+    <a href="#">M-SoftTech</a>.
+    All rights reserved.
+  </div>
+
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

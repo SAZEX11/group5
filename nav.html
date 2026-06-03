@@ -1,0 +1,183 @@
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+    --primary-color:#7b5fff;
+}
+
+/* Navbar */
+#mainHeader{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9999;
+
+    background:linear-gradient(
+        135deg,
+        #715cee,
+        #8d7ef7,
+        #b1a5f8
+    );
+
+    box-shadow:0 3px 15px rgba(113,92,238,.15);
+}
+
+/* IMPORTANT:
+   Use nav-container instead of container
+   so it doesn't affect home page layout
+*/
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Logo */
+.logo{
+    font-size:20px;
+    font-weight:700;
+    color:#fff;
+}
+
+.logo i{
+    color:#ffd166;
+}
+
+/* Navigation */
+nav{
+    position:relative;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    padding:8px 12px;
+    border-radius:6px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    background:rgba(255,255,255,.15);
+}
+
+/* Hamburger */
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.menu-toggle span{
+    width:25px;
+    height:3px;
+    background:#fff;
+    margin:4px 0;
+    border-radius:5px;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:flex;
+    }
+
+    nav ul{
+        display:none;
+        position:absolute;
+        top:60px;
+        right:0;
+
+        width:220px;
+
+        flex-direction:column;
+        gap:0;
+
+        background:linear-gradient(
+            135deg,
+            #715cee,
+            #8d7ef7,
+            #b1a5f8
+        );
+
+        border-radius:12px;
+        overflow:hidden;
+
+        box-shadow:0 5px 20px rgba(0,0,0,.15);
+    }
+
+    nav ul.active{
+        display:flex;
+    }
+
+    nav ul li{
+        width:100%;
+    }
+
+    nav ul li a{
+        display:block;
+        width:100%;
+        padding:15px;
+    }
+}
+</style>
+
+<header id="mainHeader">
+
+    <div class="nav-container">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            E-Learning
+        </div>
+
+        <nav>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="category.html">Category</a></li>
+                <li><a href="course.html">Course</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+if(menuToggle && menu){
+
+    menuToggle.addEventListener("click", () => {
+        menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("active");
+        });
+    });
+}
+</script>

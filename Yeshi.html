@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Yeshi Choden | Portfolio</title>
+  <!-- Google Fonts: Modern large typography (Inter + Playfair Display for contrast) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (Free) for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      /* CLEAR TRANSPARENT / LIGHT MINIMAL BACKGROUND */
+      background: #F5F3FF;
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+      color: #1E1B3B;
+    }
+
+    /* enhanced subtle mesh gradient background - light & airy */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 40%, rgba(180, 150, 250, 0.15) 0%, rgba(200, 170, 255, 0.05) 60%),
+        radial-gradient(circle at 80% 70%, rgba(140, 110, 220, 0.1) 0%, rgba(170, 140, 240, 0.08) 80%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* main container */
+    .container {
+        position: relative;
+        z-index: 2;
+        max-width: 1280px;
+        margin: 100px auto 0; /* gap below fixed navbar */
+        padding: 2rem 2rem 4rem;
+    }
+    /* .container {
+      position: relative;
+       
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem;
+    } */
+
+    /* glassmorphism cards - light translucent effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    /* Two column layout for hero + personal details */
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      align-items: stretch;
+    }
+
+    .hero-column {
+      flex: 1.5;
+      min-width: 280px;
+    }
+
+    .details-column {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    /* header area with large typography */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 2rem 2rem;
+      border-radius: 2.5rem;
+      height: 100%;
+    }
+
+    /* profile picture container */
+    .profile-wrapper {
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 28px rgba(90, 60, 150, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 18px 32px rgba(90, 60, 150, 0.25);
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2D1B69, #5B3E9E, #3A2A6B);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 8px rgba(90, 60, 150, 0.1);
+      margin-bottom: 0.75rem;
+    }
+
+    .tagline {
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: #4A3A7A;
+      letter-spacing: -0.3px;
+      background: rgba(255, 255, 245, 0.7);
+      display: inline-block;
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+      border: 0.5px solid rgba(100, 70, 150, 0.15);
+    }
+
+    .desc {
+      max-width: 650px;
+      margin: 1.5rem auto 0;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #3A2D5E;
+      font-weight: 450;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.6rem;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      background: rgba(235, 225, 255, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 0 1.2rem 0.2rem 1.2rem;
+      border-radius: 50px;
+      color: #2E235C;
+    }
+
+    /* skills grid only (projects grid removed) */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    /* rounded card style with glassmorphism and smooth hover */
+    .skill-item {
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: default;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-10px) scale(1.01);
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(140, 100, 210, 0.4);
+      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(18px);
+    }
+
+    .skill-item i {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(145deg, #5B3E9E, #3A2A6B);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .skill-item h4 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #2E235C;
+    }
+
+    .skill-item span {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      color: #4A3D70;
+    }
+
+    /* personal details section - moved to right column */
+    .personal-details {
+      padding: 1.8rem;
+      border-radius: 1.8rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      height: 100%;
+    }
+
+    .details-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.75rem;
+      background: rgba(245, 240, 255, 0.5);
+      border-radius: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .detail-item:hover {
+      background: rgba(220, 210, 255, 0.7);
+      transform: translateX(5px);
+    }
+
+    .detail-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #5B3E9E, #3A2A6B);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #5B3E9E;
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #2E235C;
+    }
+
+    /* contact & social row */
+    .contact-section {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.5rem 2rem;
+      border-radius: 2rem;
+    }
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+      font-weight: 500;
+      background: rgba(245, 240, 255, 0.7);
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      transition: 0.2s;
+      color: #352B60;
+    }
+    .contact-item i {
+      font-size: 1.3rem;
+      color: #5B3E9E;
+    }
+    .contact-item:hover {
+      background: rgba(220, 210, 255, 0.9);
+      transform: scale(1.02);
+    }
+
+    /* Social Media Icons Styling - Added without changing other codes */
+    .social-media-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .social-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(245, 240, 255, 0.7);
+      border-radius: 50%;
+      color: #4A3A7A;
+      font-size: 1.5rem;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(100, 70, 150, 0.2);
+      text-decoration: none;
+    }
+
+    .social-icon-link:hover {
+      background: #A78BFA;
+      color: white;
+      transform: translateY(-4px);
+      border-color: rgba(100, 70, 150, 0.5);
+    }
+
+
+    /* Responsive touches */
+    @media (max-width: 780px) {
+      .container {
+        padding: 1.2rem;
+      }
+      .name {
+        font-size: 3.4rem;
+      }
+      .tagline {
+        font-size: 1.2rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .hero-row {
+        flex-direction: column;
+      }
+      .contact-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .profile-img {
+        width: 110px;
+        height: 110px;
+      }
+      .social-media-section {
+        margin-top: 0.5rem;
+      }
+    }
+
+    /* custom cursor effect or subtle animation for mesh - light version */
+    .mesh-blob {
+      position: fixed;
+      width: 70vmax;
+      height: 70vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(150, 120, 220, 0.12), rgba(200, 170, 255, 0));
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.2s ease;
+    }
+
+    /* Extra floating glass aesthetic */
+    hr {
+      margin: 1rem 0 2rem;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(100, 70, 150, 0.2), transparent);
+    }
+
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+    <!-- NAV -->
+<div id="nav"></div>
+
+<section>
+    <!-- Ambient mesh dynamic cursor blob (smooth mousemove effect) -->
+    <div class="mesh-blob" id="dynamicBlob"></div>
+
+    <div class="container">
+        <!-- Hero + Personal Details Two Column Layout -->
+        <div class="hero-row">
+            <!-- Left Column: Hero Section -->
+        <div class="hero-column">
+      <div class="hero glass-card">
+        <div class="profile-wrapper">
+          <img class="profile-img" src="./yeshi.jpeg" alt="Profile picture">
+        </div>
+        <h2 class="name">Yeshi Choden</h2>
+        <div class="tagline">Digital Storyteller & Experience Architect</div>
+        <p class="desc">
+          Every design tells a story. I blend creativity, technology, and human-centered thinking to build 
+          digital experiences that inspire, inform, and connect. Through clean design, interactive elements, 
+          and meaningful content, I create digital journeys that feel seamless, memorable, and engaging across 
+          all platforms.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Column: Personal Details Section -->
+    <div class="details-column">
+      <div class="personal-details">
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="detail-content">
+              <div class="detail-label">Birthday</div>
+              <div class="detail-value">March 15, 1995</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-map-pin"></i></div>
+            <div class="detail-content">
+              <div class="detail-label">Hometown</div>
+              <div class="detail-value">Paro, Bhutan</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="detail-content">
+              <div class="detail-label">Education</div>
+              <div class="detail-value">Master's in Digital Media Design</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-heart"></i></div>
+            <div class="detail-content">
+              <div class="detail-label">Passions</div>
+              <div class="detail-value">Photography, Trekking, Calligraphy</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-language"></i></div>
+            <div class="detail-content">
+              <div class="detail-label">Languages</div>
+              <div class="detail-value">English, Dzongkha, Hindi</div>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="detail-content">
+              <div class="detail-label">Years Active</div>
+              <div class="detail-value">5+ years in creative industry</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills & Expertise Section - Redesigned for Digital Storyteller & Experience Architect -->
+  <div>
+    <h2 class="section-title"><i class="fas fa-compass" style="margin-right: 12px;"></i> Core Capabilities</h2>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <i class="fas fa-book-open"></i>
+        <h4>Narrative Design</h4>
+        <span>Brand storytelling, emotional arcs, journey mapping</span>
+      </div>
+      <div class="skill-item">
+        <i class="fas fa-users"></i>
+        <h4>Experience Strategy</h4>
+        <span>User research, service blueprinting, CX design</span>
+      </div>
+      <div class="skill-item">
+        <i class="fas fa-vr-cardboard"></i>
+        <h4>Immersive Environments</h4>
+        <span>Spatial storytelling, interactive installations, AR/UX</span>
+      </div>
+      <div class="skill-item">
+        <i class="fas fa-pen-fancy"></i>
+        <h4>Visual Communication</h4>
+        <span>Typography-led design, motion narrative, visual identity</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact & Social: glass section - Added Facebook, WhatsApp, Instagram, TikTok -->
+  <div class="contact-section glass-card">
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <span>yeshi.choden@digitalarchitect.com</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Thimphu, Bhutan</span>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone-alt"></i>
+        <span>+975 77 123 456</span>
+      </div>
+    </div>
+    <!-- Social Media Icons: Facebook, WhatsApp, Instagram, TikTok -->
+    <div class="social-media-section">
+      <a href="#" class="social-icon-link" aria-label="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-icon-link" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="social-icon-link" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-icon-link" aria-label="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+
+</section>  
+
+
+<script>
+  // Dynamic mesh blob that follows cursor smoothly (glassmorphism futuristic)
+  const blob = document.getElementById('dynamicBlob');
+  let mouseX = 0, mouseY = 0;
+  let blobX = 0, blobY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateBlob() {
+    // easing to create smooth trailing effect
+    blobX += (mouseX - blobX) * 0.08;
+    blobY += (mouseY - blobY) * 0.08;
+    if (blob) {
+      blob.style.transform = `translate(${blobX - 200}px, ${blobY - 200}px)`;
+    }
+    requestAnimationFrame(animateBlob);
+  }
+  animateBlob();
+
+  // Additional subtle parallax effect on cards 
+  const heroSection = document.querySelector('.hero');
+  const cards = document.querySelectorAll('.skill-item');
+  
+  // modern interactive: slight tilt on mouse move on cards (premium minimal feel)
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 20;
+      const rotateY = (centerX - x) / 20;
+      card.style.transform = `perspective(1200px) translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+  
+  // scroll effect: subtle
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    const scrollPercent = Math.min(scrollY / maxScroll, 1);
+    if (blob) {
+      const scale = 1 + scrollPercent * 0.15;
+      blob.style.transform = `translate(${blobX - 200}px, ${blobY - 200}px) scale(${scale})`;
+    }
+  });
+  
+  // small console greeting (premium minimal)
+  console.log("%c✨ Yeshi Choden Portfolio | Digital Storyteller & Experience Architect ✨", "color: #5B3E9E; font-size: 16px; font-weight: bold;");
+  
+  // Animate elements on intersection (fade-up feeling) using Intersection Observer
+  const animatedElements = document.querySelectorAll('.skill-item, .hero, .contact-section, .personal-details');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+  
+  animatedElements.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(25px)';
+    el.style.transition = 'opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease';
+    observer.observe(el);
+  });
+  
+  // force ensure hero also fades in nicely
+  if (heroSection) {
+    heroSection.style.transitionDelay = '0.1s';
+  }
+  
+  // extra refinement to enlarge typography on large screen
+  const nameTitle = document.querySelector('.name');
+  if (window.innerWidth > 1400) {
+    nameTitle.style.fontSize = '6rem';
+  }
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1400) {
+      nameTitle.style.fontSize = '6rem';
+    } else {
+      nameTitle.style.fontSize = '';
+    }
+  });
+</script>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<script>
+fetch("portfolionav.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav").innerHTML = data;
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+  });
+
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+</body>
+</html>

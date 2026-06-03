@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Practical Learning</title>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link rel="stylesheet" href="style1.css">
+
+</head>
+
+<body>
+<!--Header-->
+  <div id="nav"></div>
+<!-- PRACTICAL LEARNING SECTION -->
+<section class="practical-learning">
+
+<div class="section-title">
+<h1>
+Practical <span>Learning</span>
+</h1>
+</div>
+
+<!-- VIDEO GRID -->
+<div class="video-grid">
+
+<!-- VIDEO 1 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/UB1O30fR-EE" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>HTML Full Course</h3>
+<p>
+Learn complete HTML basics and build your first webpage step by step.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 2 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/yfoY53QXEnI" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>CSS Crash Course</h3>
+<p>
+Master CSS styling, layouts, flexbox, grid, animations, and responsive design.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 3 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/W6NZfCO5SIk" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>JavaScript Basics</h3>
+<p>
+Learn JavaScript fundamentals including variables, functions, and DOM manipulation.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 4 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/pQN-pnXPaVg" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>Responsive Web Design</h3>
+<p>
+Create responsive websites that work perfectly on mobile and desktop devices.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 5 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/3PHXvlpOkf4" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>Bootstrap Tutorial</h3>
+<p>
+Learn Bootstrap framework and create professional responsive websites easily.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 6 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/ZxKM3DCV2kE" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>UI/UX Design Course</h3>
+<p>
+Improve your design skills and learn modern UI/UX principles and practices.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 7 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/qz0aGYrrlhU" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>Python Programming</h3>
+<p>
+Learn Python programming from beginner to advanced with practical examples.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 8 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/Oe421EPjeBE" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>Web Development Project</h3>
+<p>
+Build a real-world website project using HTML, CSS, and JavaScript.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 9 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/rfscVS0vtbw" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>Python for Beginners</h3>
+<p>
+Understand Python basics, loops, functions, and mini projects easily.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+<!-- VIDEO 10 -->
+<div class="video-card">
+<div class="video-box">
+<iframe src="https://www.youtube.com/embed/1Rs2ND1ryYc" allowfullscreen></iframe>
+</div>
+<div class="video-content">
+<h3>Advanced JavaScript</h3>
+<p>
+Learn DOM events, animations, interactive effects, and advanced JS concepts.
+</p>
+<a href="#" class="watch-btn">Watch Now</a>
+</div>
+</div>
+
+</div>
+
+<!-- CTA -->
+<div class="cta-box">
+
+<div class="cta-text">
+<h2>Ready To Get Started</h2>
+<p>
+Learn practical skills with real-world projects and interactive video tutorials.
+Improve your coding, design, and development skills anytime and anywhere.
+</p>
+</div>
+
+<a href="#" class="upgrade-btn">Upgrade</a>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+<div id="footer"></div>
+<script>
+fetch("nav.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav").innerHTML = data;
+
+    //  events AFTER navbar is loaded
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+  });
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+<script src="Practical.js"></script>
+
+</body>
+</html>

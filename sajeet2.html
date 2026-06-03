@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sajeet's Portfolio</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<!-- AOS -->
+<link rel="stylesheet"
+href="https://unpkg.com/aos@next/dist/aos.css"/>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+body{
+    width:100%;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#fff,#fff7ef,#ffe8d2);
+    color:#111;
+    perspective:1000px; /* IMPORTANT for 3D */
+}
+
+/* SECTION */
+section {
+    width: 100%;
+    min-height: calc(100vh - 80px); /* Subtracts the navbar height from the viewport height */
+    padding: 60px 8% 60px 8%; /* Adjust the first 60px if you need more top space */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px; /* <--- This creates the gap between nav and content */
+}
+
+
+
+/*  MAIN CONTAINER  */
+
+.main-container{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:80px;
+
+    transform-style:preserve-3d;
+    transition:transform 0.4s ease;
+}
+
+/* IMAGE  */
+
+.image{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.image img{
+    width:420px;
+    height:420px;
+    object-fit:cover;
+    border-radius:58% 42% 63% 37% / 40% 45% 55% 60%;
+    box-shadow:0 25px 60px rgba(0,0,0,0.12);
+    animation:morph 8s ease-in-out infinite;
+
+    transform:translateZ(40px);
+    transition:0.4s ease;
+}
+
+.image img:hover{
+    transform:translateZ(80px) scale(1.03);
+}
+
+/*BLOB ANIMATION */
+
+@keyframes morph{
+    0%,100%{
+        border-radius:58% 42% 63% 37% / 40% 45% 55% 60%;
+    }
+    50%{
+        border-radius:40% 60% 35% 65% / 60% 35% 65% 40%;
+    }
+}
+
+/* CONTENT */
+
+.content{
+    width:50%;
+    transform:translateZ(30px);
+}
+
+.content h1{
+    font-size:clamp(2.2rem, 4vw, 4.5rem);
+    line-height:1.1;
+    margin-bottom:15px;
+    font-weight:800;
+}
+
+.content h1 span{
+    color:rgb(109,67,0);
+}
+
+/* TYPEWRITER */
+
+.typewriter{
+    font-size:clamp(1.2rem, 2vw, 2rem);
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.typewriter span{
+    position:relative;
+    color:rgb(109,67,0);
+}
+
+.typewriter span::before{
+    content:"Developer";
+    animation:words 12s infinite;
+}
+
+.typewriter span::after{
+    content:"";
+    position:absolute;
+    right:-8px;
+    top:0;
+    width:2px;
+    height:100%;
+    background:rgb(109,67,0);
+    animation:cursor .7s infinite;
+}
+
+@keyframes cursor{
+    50%{opacity:0;}
+}
+
+@keyframes words{
+    0%,33%{content:"Developer";}
+    34%,66%{content:"Designer";}
+    67%,100%{content:"Freelancer";}
+}
+
+/* PARAGRAPH */
+
+.content p{
+    font-size:1rem;
+    line-height:1.9;
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* TAGS */
+
+.mini-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.mini-tags span{
+    padding:6px 12px;
+    font-size:0.85rem;
+    border:1px solid rgba(109,67,0,0.3);
+    border-radius:20px;
+    color:rgb(109,67,0);
+    background:rgba(255,255,255,0.6);
+}
+
+/* SOCIAL */
+
+.social-links{
+    display:flex;
+    gap:18px;
+    margin-bottom:35px;
+}
+
+.social-links a{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:2px solid rgb(109,67,0);
+    color:rgb(109,67,0);
+    background:white;
+    transition:.3s;
+
+    transform:translateZ(20px);
+}
+
+.social-links a:hover{
+    transform:translateY(-10px) translateZ(40px) scale(1.1);
+    background:rgb(109,67,0);
+    color:white;
+}
+
+/* BUTTON */
+
+.btn button{
+    padding:16px 38px;
+    border:none;
+    border-radius:50px;
+    background:rgb(109,67,0);
+    color:white;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+
+    transform:translateZ(30px);
+}
+
+.btn button:hover{
+    transform:translateZ(60px) scale(1.05);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:992px){
+
+.main-container{
+    flex-direction:column;
+    text-align:center;
+    gap:50px;
+}
+
+.image,.content{
+    width:100%;
+}
+
+.image img{
+    width:350px;
+    height:350px;
+}
+
+}
+
+@media(max-width:600px){
+
+.image img{
+    width:260px;
+    height:260px;
+}
+
+.content h1{
+    font-size:2.2rem;
+}
+
+.typewriter{
+    font-size:1.3rem;
+}
+
+}
+
+/* jQuery FLOAT SUPPORT  */
+
+</style>
+</head>
+
+<body>
+    <div id="nav"></div>
+
+
+<section>
+
+<div class="main-container" id="card3d">
+
+    <!-- IMAGE -->
+    <div class="image" data-aos="zoom-in-right">
+        <img src="i.png" alt="Profile Image">
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <h1 data-aos="fade-left">
+            Hey I'm <span>Sajeet</span>
+        </h1>
+
+        <div class="typewriter" data-aos="fade-right">
+            I'm a <span></span>
+        </div>
+
+        <p data-aos="flip-up">
+            A passionate Frontend Developer & UI Designer crafting modern,
+            responsive and visually engaging web experiences.
+        </p>
+
+        <div class="mini-tags" data-aos="fade-up">
+            <span>Frontend Developer</span>
+            <span>UI Designer</span>
+            <span>Freelancer</span>
+            <span>React Learner</span>
+            <span>HTML • CSS • JS</span>
+        </div>
+
+        <div class="social-links" data-aos="fade-up">
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+
+        <div class="btn" data-aos="zoom-out">
+            <a href="cv.pdf" download>
+                <button>Download CV</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- SCRIPTS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+    // 3D tilt effect
+    $("#card3d").on("mousemove", function(e){
+
+        let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+        let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+
+        $(this).css("transform", `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`);
+    });
+
+    $("#card3d").on("mouseenter", function(){
+        $(this).css("transition", "all 0.2s ease");
+    });
+
+    $("#card3d").on("mouseleave", function(){
+        $(this).css("transition", "all 0.6s ease");
+        $(this).css("transform", "rotateY(0deg) rotateX(0deg)");
+    });
+
+    // floating image animation
+    setInterval(() => {
+        $(".image img").animate({ marginTop: "-10px" }, 800)
+                        .animate({ marginTop: "0px" }, 800);
+    }, 1600);
+
+});
+</script>
+
+<!-- FOOTER  -->
+<div id="footer"></div>
+
+<script>
+fetch("portfolionav.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav").innerHTML = data;
+
+    //  events AFTER navbar is loaded
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+  });
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+AOS.init({ offset:0 });
+</script>
+
+</body>
+</html>

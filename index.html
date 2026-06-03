@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up Form</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="singuplogin.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <form id="signupForm" class="form">
+
+            <h1>Sign Up</h1>
+
+            <!-- Username -->
+
+            <div class="form-field">
+
+                <label for="username">Username</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        autocomplete="off">
+
+                </div>
+
+                <small></small>
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="form-field">
+
+                <label for="signup-email">Email</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="text"
+                        id="signup-email"
+                        placeholder="Enter email"
+                        autocomplete="off">
+
+                </div>
+
+                <small></small>
+
+            </div>
+
+            <!-- Password -->
+
+            <div class="form-field">
+
+                <label for="signup-password">Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password"
+                        id="signup-password"
+                        placeholder="Enter password"
+                        autocomplete="off">
+
+                </div>
+
+                <small></small>
+
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="form-field">
+
+                <label for="confirm-password">Confirm Password</label>
+
+                <div class="input-box">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <input type="password"
+                        id="confirm-password"
+                        placeholder="Confirm password"
+                        autocomplete="off">
+
+                </div>
+
+                <small></small>
+
+            </div>
+
+            <!-- Button -->
+
+            <button type="submit" class="btn">
+                SIGN UP
+            </button>
+
+            <!-- Login Link -->
+
+            <div class="extra-links">
+
+                <p>
+                    Already have an account?
+                    <a href="login.html">Login</a>
+                </p>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script src="signup.js"></script>
+
+</body>
+
+</html>

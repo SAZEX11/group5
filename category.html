@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- AOS CSS -->
+   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.min.js"></script>
+  <!--icon cdn-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!--Custom style-->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--Header-->
+  <div id="nav"></div>
+    
+
+
+  <!--Course Category-->
+  <section class="courseSection">
+    <h1 class="heading" data-aos="zoom-in">Browse Top Essential <br> <span>Career Courses</span></h1>
+    <div class="courses" data-aos="fade-right">
+        <div class="course"><a href="ux.html"><i class="fa-brands fa-uikit"></i>
+            
+            <span>UI/UX<br> Design</span>
+            <hr></a>
+        </div>
+        <div class="course">
+            <a href="webdevelopment.html"><i class="fa-solid fa-code"></i>
+            <span>Web<br> Development</span>
+            <hr></a>
+            
+        </div>
+        <div class="course">
+          <a href="digitalmarketing.html">  <i class="fa-brands fa-bullhorn"></i>
+            <span>Digital <br> Marketing</span>
+            <hr></a>
+        </div>
+        <div class="course"><a href="practical.html"><i class="fa-brands fa-readme"></i>
+            
+            <span>Practical<br> Learning</span>
+            <hr></a>
+        </div>
+        <div>
+            <button class="commonBtn" style="height: 45px; margin-top: 65px;">
+                <a href="course.html"><i class="fa-solid fa-arrow-right"></i></a></button>
+                <br><br>
+                <span class="browseAll">Browse All</span>
+           
+            
+        </div>
+    </div>
+  </section>
+      
+
+  <section class="cta-section">
+        <div class="cta-text" data-aos="fade-right">
+            <h2>Ready To Get Started</h2>            
+            <p>Master Web Development, Python, JavaScript, HTML, CSS, and IT Skills through interactive online learning.</p>
+        </div>
+        <button class="cta-button" data-aos="fade-left">Upgrade</button>
+    </section>
+
+    <section class="priceSection">
+        <small class="section-tag" data-aos="zoom-in">EXCLUSIVE PLANS</small>
+        <h2 class="heading" data-aos="zoom-in">For You <span>To Choose</span></h2>
+
+        <div class="container">
+            <div class="pricing-card" data-aos="fade-right">
+                <div class="plan-title">Basic</div>
+                <div class="plan-description">
+                    Learn HTML, CSS and Web Design fundamentals for beginners.
+                </div>
+                <ul class="plan-features">
+                    <li>HTML Fundamentals</li>
+                    <li>CSS Styling</li>
+                    <li>Responsive Design</li>
+                    <li>Website Structure</li>
+                    <li>Certificate of Completion</li>
+                </ul>
+                <div class="price"> $15 <span style="font-size: 1rem; font-weight: normal;">/ Month</span></div>
+                <button class="commonBtn">UPGRADE</button>
+            </div>
+
+            <div class="pricing-card featured" data-aos="fade-up">
+                <div class="plan-title">Standard</div>
+                <div class="plan-description">
+                    Build real projects using JavaScript, Python and modern web technologies.
+                </div>
+                <ul class="plan-features">
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                    <li>Python Programming</li>
+                    <li>Mini Projects</li>
+                    <li>Career Guidance</li> 
+                </ul>
+                <div class="price"> $35 <span style="font-size: 1rem; font-weight: normal; color: #e0dfff;">/ Month</span></div>
+                <button class="commonBtn">UPGRADE</button>
+            </div>
+
+            <div class="pricing-card" data-aos="fade-left">
+                <div class="plan-title">Premium</div>
+                <div class="plan-description">
+                    Master full-stack development, UI/UX design and advanced IT skills.
+                </div>
+                <ul class="plan-features">
+                    <li>Full Stack Development</li>
+                    <li>Advanced Python</li>
+                    <li>UI/UX Design</li>
+                    <li>Real World Projects</li>
+                    <li>1-on-1 Mentorship</li> 
+                </ul>
+                <div class="price"> $55 <span style="font-size: 1rem; font-weight: normal;">/ Month</span></div>
+                <button class="commonBtn">UPGRADE</button>
+            </div>
+        </div>
+    </section> 
+
+    
+
+    <!-- footer -->
+    <div id="footer"></div>
+    <script>
+      fetch('footer.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+      })
+    </script>
+
+    <div id="footer"></div>
+
+    <script src="custom.js"></script>
+
+    <script>
+fetch("nav.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("nav").innerHTML = data;
+
+    //  events AFTER navbar is loaded
+    const menuToggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    document.querySelectorAll("#menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("active");
+      });
+    });
+  });
+fetch("footer.html")
+  .then(res => res.text())
+  .then(data => {
+    document.getElementById("footer").innerHTML = data;
+  });
+</script>
+    
+  
+ <!-- aos js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <!-- custom js -->
+   <script src="custom.js"></script>
+
+</body>
+</html>

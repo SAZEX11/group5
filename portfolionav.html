@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Navbar</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+    --primary-color:#7b5fff;
+    --text-dark:#222;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:#f8f8f8;
+}
+
+/* Navbar */
+
+header{
+    width:100%;
+    background:linear-gradient(
+        90deg,
+        #6c63ff 0%,
+        #8b7cff 50%,
+        #a99cff 100%
+    );
+    box-shadow:0 4px 15px rgba(108,99,255,.15);
+}
+
+#mainHeader{
+    transition:.3s ease;
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:700;
+    color:#fff;
+}
+
+.logo i{
+    color:#ffd166;
+}
+
+nav{
+    position:relative;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    padding:8px 12px;
+    transition:.3s;
+    border-radius:6px;
+}
+
+nav ul li a:hover{
+    background:rgba(255,255,255,.15);
+    color:#fff;
+}
+
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.menu-toggle span{
+    width:25px;
+    height:3px;
+    background:#fff;
+    margin:4px 0;
+    border-radius:5px;
+    transition:.3s;
+}
+
+/* Mobile */
+    @media(max-width:768px){
+
+    .menu-toggle{
+        display:flex;
+    }
+
+    nav ul{
+        position:absolute;
+        top:55px;
+        right:0;
+
+        width:220px;
+
+        flex-direction:column;
+        gap:0;
+
+        background:linear-gradient(135deg,#6c63ff,#8b7cff,#a99cff);
+        border-radius:12px;
+        box-shadow:0 8px 25px rgba(108,99,255,.25);
+
+        overflow:hidden;
+        z-index:9999;
+
+        /* IMPORTANT FIX */
+        display:none;
+    }
+
+    nav ul.active{
+        display:flex;
+    }
+
+    nav ul li{
+        width:100%;
+    }
+
+    nav ul li a{
+        display:block;
+        width:100%;
+        padding:15px;
+        color:#fff;
+    }
+
+    nav ul li a:hover{
+        background:rgba(255,255,255,.15);
+    }
+    }
+     
+    header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:9999;
+    }
+
+    
+
+   
+    
+    /* #nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    } */
+    
+    </style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+    <div class="nav-container">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            E-Learning.
+        </div>
+
+        <nav>
+
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul id="menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="Thukten.html">Minimal</a></li>
+                <li><a href="Kumar.html">Creative</a></li>
+                <li><a href="sajeet.html">3D</a></li>
+                <li><a href="Yeshi.html">Modern</a></li>
+            </ul>
+
+        </nav>
+
+    </div>
+</header>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+menuToggle.addEventListener("click", () => {
+    menu.classList.toggle("active");
+});
+
+document.querySelectorAll("#menu a").forEach(link => {
+    link.addEventListener("click", () => {
+        menu.classList.remove("active");
+    });
+});
+</script>
+
+</body>
+</html>

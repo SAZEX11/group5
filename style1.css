@@ -1,0 +1,218 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#efedf3;
+color:#222;
+}
+
+
+:root{
+  --nav-height: 70px;
+  --nav-gap: 20px;
+}
+
+/* IMPORTANT: spacing for fixed navbar */
+body{
+  padding-top: calc(var(--nav-height) + var(--nav-gap));
+}
+
+/* =========================
+PRACTICAL LEARNING
+==========================*/
+
+.practical-learning{
+width:100%;
+padding:70px 6%;
+}
+
+.section-title{
+margin-bottom:50px;
+text-align:center;
+}
+
+.section-title h1{
+font-size:55px;
+font-weight:700;
+color:#1f1f1f;
+line-height:1.2;
+}
+
+.section-title span{
+color:#ff7a00;
+}
+
+/* VIDEO GRID */
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.video-card{
+background:#fff;
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.4s;
+}
+
+.video-card:hover{
+transform:translateY(-8px);
+}
+
+.video-box iframe{
+width:100%;
+height:230px;
+border:none;
+}
+
+.video-content{
+padding:20px;
+}
+
+.video-content h3{
+font-size:22px;
+margin-bottom:10px;
+color:#222;
+}
+
+.video-content p{
+font-size:14px;
+color:#666;
+line-height:1.6;
+margin-bottom:15px;
+}
+
+.watch-btn{
+display:inline-block;
+padding:12px 24px;
+border-radius:40px;
+background:linear-gradient(135deg,#6c4cf1,#8d72ff);
+color:#fff;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+.watch-btn:hover{
+transform:scale(1.05);
+}
+
+/* CTA SECTION */
+
+.cta-box{
+margin-top:70px;
+background:linear-gradient(135deg,#6c4cf1,#7b5cff,#8d72ff);
+border-radius:30px;
+padding:50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:30px;
+color:#fff;
+flex-wrap:wrap;
+}
+
+.cta-text h2{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.cta-text p{
+font-size:17px;
+line-height:1.7;
+max-width:700px;
+color:#ece9ff;
+}
+
+.upgrade-btn{
+background:#fff;
+color:#6c4cf1;
+padding:18px 40px;
+border-radius:50px;
+text-decoration:none;
+font-size:18px;
+font-weight:600;
+transition:0.3s;
+}
+
+.upgrade-btn:hover{
+transform:scale(1.05);
+}
+
+/* =========================
+RESPONSIVE
+==========================*/
+
+@media(max-width:992px){
+
+.section-title h1{
+font-size:45px;
+}
+
+.cta-text h2{
+font-size:35px;
+}
+
+}
+
+@media(max-width:768px){
+
+.practical-learning{
+padding:50px 5%;
+}
+
+.section-title h1{
+font-size:38px;
+}
+
+.video-box iframe{
+height:210px;
+}
+
+.cta-box{
+text-align:center;
+justify-content:center;
+padding:40px 25px;
+}
+
+.cta-text h2{
+font-size:32px;
+}
+
+}
+
+@media(max-width:480px){
+
+.section-title h1{
+font-size:30px;
+}
+
+.video-grid{
+grid-template-columns:1fr;
+}
+
+.video-content h3{
+font-size:20px;
+}
+
+.cta-text h2{
+font-size:28px;
+}
+
+.cta-text p{
+font-size:15px;
+}
+
+.upgrade-btn{
+width:100%;
+text-align:center;
+}
+
+}
